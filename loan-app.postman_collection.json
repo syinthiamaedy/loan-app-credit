@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Loan App",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "loanNo", "value": "LN-20261218-000001"},
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ajukan (APPROVED)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/loans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNo\": \"1000000001\",\n  \"amount\": 12000000,\n  \"tenorMonth\": 12,\n  \"purpose\": \"Modal usaha\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Ajukan (REJECTED)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/loans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNo\": \"1000000003\",\n  \"amount\": 200000000,\n  \"tenorMonth\": 12,\n  \"purpose\": \"Modal usaha\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validasi gagal (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/loans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountNo\": \"12\",\n  \"amount\": 5,\n  \"tenorMonth\": 7,\n  \"purpose\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Detail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/loans/{{loanNo}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Jadwal angsuran",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/loans/{{loanNo}}/schedule",
+        "header": []
+      }
+    },
+    {
+      "name": "Laporan status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/status",
+        "header": []
+      }
+    },
+    {
+      "name": "Top peminjam",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/top-borrowers",
+        "header": []
+      }
+    }
+  ]
+}

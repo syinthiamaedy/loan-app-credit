@@ -1,0 +1,24 @@
+services:
+  db:
+    image: docker.io/library/postgres:17
+    environment: { POSTGRES_DB: loan, POSTGRES_USER: app, POSTGRES_PASSWORD: app, TZ: Asia/Jakarta }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U app -d loan"]
+      interval: 3s
+      retries: 20
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  scoring-service:
+    build: ./scoring-service
+    environment: { TZ: Asia/Jakarta }
+  loan-service:
+    build: ./loan-service
+    ports: ["8090:8090"]
+    environment:
+      TZ: Asia/Jakarta
+      DB_URL: jdbc:postgresql://db:5432/loan
+      SCORING_URL: http://scoring-service:8091
+    depends_on:
+      db: { condition: service_healthy }
+      scoring-service: { condition: service_started }
+volumes:
+  pgdata:
